@@ -1,0 +1,21 @@
+# Godot 4+ specific ignores
+.godot/
+*.translation
+export_presets.cfg
+
+# Blender temporary / backup files
+*.blend1
+*.blend2
+*.blend@
+
+# Build outputs
+builds/
+*.apk
+*.aab
+*.pck
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
