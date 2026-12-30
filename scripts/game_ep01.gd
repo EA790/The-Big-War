@@ -59,7 +59,7 @@ func _setup_lighting_and_world() -> void:
 
 func _load_vertical_slice_assets() -> void:
 	_spawn_glb("Trench", "res://assets/environments/french_trench_lod0.glb", Vector3.ZERO, Vector3.ZERO)
-	var lukas_path := "res://assets/characters/lukas_final.glb" if ResourceLoader.exists("res://assets/characters/lukas_final.glb") else "res://assets/characters/lukas_real.glb"
+	var lukas_path := "res://assets/characters/lukas_patchC.glb" if ResourceLoader.exists("res://assets/characters/lukas_patchC.glb") else "res://assets/characters/lukas_final.glb"
 	var lukas_root: Node3D = _spawn_glb("LukasBauer", lukas_path, Vector3(0.0, 0.05, 0.0), Vector3.ZERO)
 	_spawn_glb("Gewehr98", "res://assets/weapons/gewehr_98_lod0.glb", Vector3(0.28, 1.05, 0.18), Vector3(0.0, 15.0, -20.0))
 

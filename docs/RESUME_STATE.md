@@ -2,7 +2,26 @@
 
 **Repository:** `EA790/The-Big-War` (public)  
 **Target Stack:** Godot 4.8 + Blender 5.3.1 headless → glTF 2.0  
-**Last Updated:** 2026-12-30 (Pass 5 — Lukas Bauer Telltale Polish Complete, Awaiting Approval)
+**Last Updated:** 2026-12-30 (Pass 6 Patch C — Clean Lukas Complete, Awaiting Approval)
+
+---
+
+## Pass 6 (Patch C) Summary — Clean Lukas Model
+
+- **Exported Asset:** `assets/characters/lukas_patchC.glb` (`21 MB`, 53 official `game_engine` bones + artist weights, 6 facial blendshapes, MakeHuman MPFB2 `hm08` base anatomy).
+- **Script:** `tools/blender/patch_lukas_c.py` (`blender --background --python tools/blender/patch_lukas_c.py -- --all`).
+- **Artifacts Removed / Fixed:**
+  - Removed chinstrap tube under chin (replaced with flat brim strap stored UP over Pickelhaube front visor).
+  - Removed 3D red collar torus (replaced with flush 2 mm painted red piping on standing collar texture).
+  - Filtered Freestyle strictly to `Freestyle_Outer` collection (`Silhouette + Border + Material Boundary`, `Crease=False`, `Edge Mark=False`, NEVER face/head skin → zero black nose crack).
+  - Removed slab/curve hair meshes (hairline/bangs/sideburns/eyebrows + forehead AO shadow painted cleanly into 2048×2048 skin UV).
+  - Disabled Kuwahara (zero wax/plastic blur); matte Principled BSDF (`Skin 0.80 / Spec 0.25 / SSS 0`, `Tunic 0.88 / 0.20`, `Boots 0.72 / 0.25`).
+  - Calm eyes (upper eyelid lowered ~15–20% over iris, 1 mm eyeball recess, crisp planar-UV pupil + catchlight).
+  - Closed tunic shoulder/neck seam (`Solidify + Bevel + WeightedNormal + Subsurf + DataTransfer` weights).
+  - Full head-to-boot 16:9 turnaround framing (`3.85 m / 36 mm`) + 3-point lighting (400W 5600K Key, 120W 7500K Fill, 300W 6500K Rim).
+- **Renders (`docs/renders_pass6/`):** `lukas_face_closeup.png` (1024×1024), `lukas_front.png`, `lukas_side.png`, `lukas_rear.png`, `lukas_in_trench.png` (1280×720).
+- **Godot 4.8 Verification:** `lukas_patchC.glb` wired into `scripts/game_ep01.gd` & `data/characters/lukas_bauer.toml`; `godot --headless --path . --import` + `tests/verify_pass2.gd` passed (**22 / 22 assertions, 0 errors**).
+- **Status:** Paused for approval before applying Patch C pipeline to Émile, Oliver, Marco, Jack, and Sasha.
 
 ---
 
