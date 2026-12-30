@@ -2,7 +2,23 @@
 
 **Repository:** `EA790/The-Big-War` (public)  
 **Target Stack:** Godot 4.8 + Blender 5.3.1 headless → glTF 2.0  
-**Last Updated:** 2026-12-30 (Pass 2 Complete)
+**Last Updated:** 2026-12-30 (Pass 5 — Lukas Bauer Telltale Polish Complete, Awaiting Approval)
+
+---
+
+## Pass 5 Summary — Lukas Bauer Telltale Painterly Polish
+
+- **Exported Asset:** `assets/characters/lukas_final.glb` (`21 MB`, 53 official `game_engine` bones + artist weights, 6 facial blendshapes, packed 2048×2048 Telltale skin + 512×512 planar-UV eyes + 1024×1024 painterly cloth/leather textures). Backup preserved at `assets/characters/lukas_real.glb`.
+- **Blender 5.3.1 Power Tools Applied (`tools/blender/build_lukas_final.py`):**
+  - 3-lineset Freestyle ink outlines (`Silhouette_Border` 2.1px `#0A0907`, `Crease_Lines` 1.2px, `Material_Boundary` 1.0px).
+  - Blender 5.3.1 Compositor (`CompositorNodeKuwahara` Anisotropic `size=4.5` mixed 38% + `ColorBalance` + `Glare` + subtle 2.5% film grain & vignette).
+  - Shader nodes in every material (`Geometry.Pointiness`, `AmbientOcclusion`, `Bevel`, `NoiseTexture` detail 8, matte cel-friendly roughness).
+  - Curved hair strands (bangs under Pickelhaube, slim sideburns, full nape hair), smooth NURBS chinstrap, Pickelhaube reseated `+2 cm` back / `-5 mm` down, fabric wrinkle `Displace` + `Solidify` + `Bevel`, Shrinkwrapped belt/gear, boot/trouser overlap closing the boot-top skin sliver.
+  - Cinematic 3-point lighting (5600K Key, 7500K Fill, 6500K Rim, `#1A1A18` ambient 0.3).
+- **Renders (`docs/renders_pass5/`):** `lukas_face_closeup.png` (1024×1024), `lukas_front.png`, `lukas_side.png`, `lukas_rear.png`, `lukas_in_trench.png` (1280×720).
+- **Reusable Pipeline Doc:** `docs/PIPELINE_CHARACTERS.md`.
+- **Godot 4.8 Verification:** `lukas_final.glb` wired into `scripts/game_ep01.gd` & `data/characters/lukas_bauer.toml`; `godot --headless --path . --import` + `tests/verify_pass2.gd` passed (**22 / 22 assertions, 0 errors**).
+- **Status:** Paused for user approval of Lukas Pass 5 renders before applying the pipeline to Émile, Oliver, Marco, Jack, and Sasha.
 
 ---
 
