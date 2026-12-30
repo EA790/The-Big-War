@@ -1,0 +1,13 @@
+id = "emile_laurent"
+name = "Émile Laurent"
+nation = "France"
+age_1914 = 19
+height_m = 1.75
+home = "Paris, Montmartre"
+role = "Conscript / Artist"
+primary_weapon = "berthier_m1907"
+arc = "Romantic -> Broken -> Recovery or Death"
+asset_glb = "res://assets/characters/emile_laurent_lod0.glb"
+portrait_ref = "res://docs/concept_art/characters/02_char_emile_laurent.jpg"
+family = ["Girlfriend Lucienne"]
+keepsakes = ["Leather sketchbook & charcoal", "Painting of Lucienne"]

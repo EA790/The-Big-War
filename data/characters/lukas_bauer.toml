@@ -1,0 +1,13 @@
+id = "lukas_bauer"
+name = "Lukas Bauer"
+nation = "Germany"
+age_1914 = 18
+height_m = 1.78
+home = "Bavarian village near Munich"
+role = "Infantry Private -> Corporal"
+primary_weapon = "gewehr_98"
+arc = "Idealist -> Disillusioned"
+asset_glb = "res://assets/characters/lukas_bauer_lod0.glb"
+portrait_ref = "res://docs/concept_art/characters/02_char_lukas_bauer.jpg"
+family = ["Father (1870 veteran)", "Mother", "Sister Anna (munitions factory)"]
+keepsakes = ["Sister Anna's photo", "Wooden crucifix"]

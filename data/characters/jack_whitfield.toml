@@ -1,0 +1,13 @@
+id = "jack_whitfield"
+name = "Jack Whitfield"
+nation = "USA"
+age_1914 = 17
+height_m = 1.77
+home = "Small town in Ohio"
+role = "Army Medic (enlists 1917)"
+primary_weapon = "m1903_springfield"
+arc = "Compassionate -> Survivor's Guilt"
+asset_glb = ""
+portrait_ref = "res://docs/concept_art/characters/02_char_jack_whitfield.jpg"
+family = ["Mother Eleanor"]
+keepsakes = ["Medic satchel", "Triage pocket notebook", "Eleanor's letter"]

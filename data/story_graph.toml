@@ -1,0 +1,141 @@
+# THE BIG WAR — Season 1 Global Story Graph (DBH-Style)
+
+[meta]
+season = 1
+title = "Season 1 — The Great War (1914–1918)"
+total_endings = 36
+
+[[nodes]]
+id = "ep01_intro_narrator"
+episode = 1
+chapter = "A"
+protagonist = "narrator"
+title = "1914: The World Was Smaller"
+summary = "Frank Woods-style voiceover across six homes before the call-up."
+unlocked_by_default = true
+is_permadeath_zone = false
+
+[[nodes]]
+id = "ep01_lukas_bavaria"
+episode = 1
+chapter = "B"
+protagonist = "lukas_bauer"
+title = "Dinner in Bavaria"
+summary = "Call-up papers arrive at the Bauer family table; Anna begs Lukas to write."
+unlocked_by_default = true
+is_permadeath_zone = false
+
+[[nodes]]
+id = "ep01_oliver_mess"
+episode = 1
+chapter = "C"
+protagonist = "oliver_hargreaves"
+title = "The Officers' Mess"
+summary = "Oliver receives his commission while hiding doubts about leaving Victoria."
+unlocked_by_default = true
+is_permadeath_zone = false
+
+[[nodes]]
+id = "ep01_emile_montmartre"
+episode = 1
+chapter = "D"
+protagonist = "emile_laurent"
+title = "Last Canvas in Montmartre"
+summary = "Mobilization posters interrupt Émile painting Lucienne."
+unlocked_by_default = true
+is_permadeath_zone = false
+
+[[nodes]]
+id = "ep01_trench_vertical_slice"
+episode = 1
+chapter = "H"
+protagonist = "lukas_bauer"
+title = "First Rain in the Trench"
+summary = "Lukas and Hans face their first shellfire; shrapnel slices Lukas's left hand."
+unlocked_by_default = true
+is_permadeath_zone = false
+
+[[nodes]]
+id = "ep02_first_blood"
+episode = 2
+chapter = "A"
+protagonist = "lukas_bauer"
+title = "First Blood"
+summary = "Early Western Front clashes between Lukas and Oliver's sectors."
+unlocked_by_default = false
+is_permadeath_zone = false
+
+[[nodes]]
+id = "ep05_verdun_crossover"
+episode = 5
+chapter = "E"
+protagonist = "emile_laurent"
+title = "Verdun — The Dugout"
+summary = "Simultaneous switch: Émile may pull Lukas from collapsing rubble or abandon him."
+unlocked_by_default = false
+is_permadeath_zone = false
+
+[[nodes]]
+id = "ep10_aftermath"
+episode = 10
+chapter = "Z"
+protagonist = "all"
+title = "Aftermath (1918–1919)"
+summary = "Final episode with PERMADEATH; outcomes carry directly into Season 2."
+unlocked_by_default = false
+is_permadeath_zone = true
+
+# --- EDGES (CHOICES & CONSEQUENCES) ---
+[[edges]]
+id = "edge_ep01_anna_promise"
+from = "ep01_lukas_bavaria"
+to = "ep01_trench_vertical_slice"
+choice_label = "Promise Anna to write every week"
+flag_set = "lukas_promised_anna"
+trust_target = "anna_bauer"
+trust_delta = 15
+
+[[edges]]
+id = "edge_ep01_stay_stoic"
+from = "ep01_lukas_bavaria"
+to = "ep01_trench_vertical_slice"
+choice_label = "Tell father you will do your duty"
+flag_set = "lukas_proud_enlistment"
+trust_target = "ger_uoffz_bauer"
+trust_delta = 10
+
+[[edges]]
+id = "edge_ep01_keep_painting"
+from = "ep01_emile_montmartre"
+to = "ep05_verdun_crossover"
+choice_label = "Fold Lucienne's sketch into your tunic"
+flag_set = "emile_kept_painting"
+trust_target = "lucienne"
+trust_delta = 20
+
+[[edges]]
+id = "edge_ep01_share_bandage"
+from = "ep01_trench_vertical_slice"
+to = "ep02_first_blood"
+choice_label = "Steady Hans before dressing your own hand"
+flag_set = "lukas_helped_hans_first"
+trust_target = "ger_hans_weber"
+trust_delta = 20
+
+[[edges]]
+id = "edge_ep01_take_cover_first"
+from = "ep01_trench_vertical_slice"
+to = "ep02_first_blood"
+choice_label = "Drop into the dugout and wrap your hand immediately"
+flag_set = "lukas_self_preservation"
+trust_target = "ger_hans_weber"
+trust_delta = -10
+
+[[edges]]
+id = "edge_ep05_save_lukas"
+from = "ep05_verdun_crossover"
+to = "ep10_aftermath"
+choice_label = "Émile pulls Lukas from the rubble"
+flag_set = "verdun_mercy"
+trust_target = "lukas_bauer"
+trust_delta = 30

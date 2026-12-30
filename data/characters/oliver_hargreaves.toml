@@ -1,0 +1,13 @@
+id = "oliver_hargreaves"
+name = "Oliver Hargreaves"
+nation = "Britain"
+age_1914 = 22
+height_m = 1.83
+home = "Yorkshire officers' family estate"
+role = "Lieutenant -> Captain"
+primary_weapon = "lee_enfield_smle"
+arc = "Proud/Rigid -> Humble/Haunted"
+asset_glb = "res://assets/characters/oliver_hargreaves_lod0.glb"
+portrait_ref = "res://docs/concept_art/characters/02_char_oliver_hargreaves.jpg"
+family = ["Wife Victoria (pregnant)"]
+keepsakes = ["Engraved silver cigarette case", "Family signet ring"]

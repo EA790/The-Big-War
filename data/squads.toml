@@ -1,0 +1,296 @@
+# THE BIG WAR — Season 1 Protagonist Squads
+# Each member carries voice profile, traits, initial trust, injury state, and replaceable flag.
+
+# --- GERMANY: LUKAS BAUER'S SQUAD ---
+[[squad_members]]
+id = "ger_hans_weber"
+name = "Hans Weber"
+protagonist = "lukas_bauer"
+nation = "Germany"
+role = "Rifleman / Squadmate"
+voice_profile = "Warm 20-year-old Bavarian tenor, nervous humor under artillery"
+traits = ["loyal", "anxious", "compassionate"]
+initial_trust = 75
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "ger_uoffz_bauer"
+name = "Unteroffizier Bauer"
+protagonist = "lukas_bauer"
+nation = "Germany"
+role = "Squad Sergeant (no relation)"
+voice_profile = "Gruff 36-year-old Prussian baritone, clipped drill commands"
+traits = ["strict", "experienced", "protective"]
+initial_trust = 50
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "ger_lt_schaefer"
+name = "Leutnant Schäfer"
+protagonist = "lukas_bauer"
+nation = "Germany"
+role = "Platoon Officer"
+voice_profile = "Crisp educated Berlin baritone, polite yet detached"
+traits = ["by_the_book", "ambitious", "composed"]
+initial_trust = 40
+injury_state = "healthy"
+replaceable = true
+
+[[squad_members]]
+id = "ger_gefr_dietrich"
+name = "Gefreiter Dietrich"
+protagonist = "lukas_bauer"
+nation = "Germany"
+role = "Machine Gun Loader"
+voice_profile = "Quiet Rhineland baritone, tired and fatalistic"
+traits = ["stoic", "cynical", "steady"]
+initial_trust = 55
+injury_state = "healthy"
+replaceable = true
+
+# --- BRITAIN: OLIVER HARGREAVES'S SQUAD ---
+[[squad_members]]
+id = "uk_sgt_collins"
+name = "Sgt. Collins"
+protagonist = "oliver_hargreaves"
+nation = "Britain"
+role = "Platoon Sergeant"
+voice_profile = "Weathered Yorkshire baritone, steady fatherly grit"
+traits = ["veteran", "blunt", "dependable"]
+initial_trust = 70
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "uk_pvt_roberts"
+name = "Private \"Titch\" Roberts"
+protagonist = "oliver_hargreaves"
+nation = "Britain"
+role = "Runner / Youngest Rifleman"
+voice_profile = "Youthful 18-year-old Cockney tenor, fast-talking and eager"
+traits = ["brave", "naive", "optimistic"]
+initial_trust = 65
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "uk_cpl_davies"
+name = "Cpl. Davies"
+protagonist = "oliver_hargreaves"
+nation = "Britain"
+role = "Section Corporal"
+voice_profile = "Measured Welsh baritone, soft-spoken and observant"
+traits = ["cautious", "observant", "empathetic"]
+initial_trust = 60
+injury_state = "healthy"
+replaceable = true
+
+[[squad_members]]
+id = "uk_pvt_hartley"
+name = "Pvt. Hartley"
+protagonist = "oliver_hargreaves"
+nation = "Britain"
+role = "Lewis / Vickers Assistant"
+voice_profile = "Dry Midlands baritone, dark trench humor"
+traits = ["sarcastic", "resilient", "resourceful"]
+initial_trust = 50
+injury_state = "healthy"
+replaceable = true
+
+# --- FRANCE: ÉMILE LAURENT'S SQUAD ---
+[[squad_members]]
+id = "fr_capt_bernard"
+name = "Capitaine Bernard"
+protagonist = "emile_laurent"
+nation = "France"
+role = "Company Captain"
+voice_profile = "Commanding 40-year-old French baritone, weary resolve"
+traits = ["duty_bound", "stern", "humane"]
+initial_trust = 45
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "fr_pvt_rousseau"
+name = "Pvt. Rousseau"
+protagonist = "emile_laurent"
+nation = "France"
+role = "Rifleman / Former Baker"
+voice_profile = "Warm Lyon tenor, friendly and reassuring"
+traits = ["kind", "superstitious", "loyal"]
+initial_trust = 75
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "fr_pvt_gerard"
+name = "Pvt. Gérard"
+protagonist = "emile_laurent"
+nation = "France"
+role = "Chauchat Gunner"
+voice_profile = "Gravelly Marseille baritone, hot-tempered under fire"
+traits = ["impulsive", "fierce", "defensive"]
+initial_trust = 50
+injury_state = "healthy"
+replaceable = true
+
+[[squad_members]]
+id = "fr_cpl_moreau"
+name = "Cpl. Moreau"
+protagonist = "emile_laurent"
+nation = "France"
+role = "Scout Corporal"
+voice_profile = "Quiet Brittany baritone, economical with words"
+traits = ["alert", "pragmatic", "quiet"]
+initial_trust = 55
+injury_state = "healthy"
+replaceable = true
+
+# --- ITALY: MARCO BELLINI'S SQUAD ---
+[[squad_members]]
+id = "it_capt_ricci"
+name = "Capitano Ricci"
+protagonist = "marco_bellini"
+nation = "Italy"
+role = "Alpini Company Commander"
+voice_profile = "Crisp Piedmontese baritone, calm alpine discipline"
+traits = ["tactical", "demanding", "fair"]
+initial_trust = 55
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "it_ten_esposito"
+name = "Tenente Esposito"
+protagonist = "marco_bellini"
+nation = "Italy"
+role = "Spotter & Reconnaissance Officer"
+voice_profile = "Expressive Neapolitan tenor, sharp-eyed and witty"
+traits = ["sharp_eyed", "talkative", "loyal"]
+initial_trust = 70
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "it_sten_valle"
+name = "Sottotenente Valle"
+protagonist = "marco_bellini"
+nation = "Italy"
+role = "Mountain Outpost Officer"
+voice_profile = "Steady Trentino baritone, solemn and cautious"
+traits = ["cautious", "mountaineer", "methodical"]
+initial_trust = 60
+injury_state = "healthy"
+replaceable = true
+
+[[squad_members]]
+id = "it_alp_conti"
+name = "Alpino Conti"
+protagonist = "marco_bellini"
+nation = "Italy"
+role = "Supply & Climbing Specialist"
+voice_profile = "Low Veneto bass-baritone, stoic in blizzards"
+traits = ["enduring", "strong", "quiet"]
+initial_trust = 65
+injury_state = "healthy"
+replaceable = true
+
+# --- USA: JACK WHITFIELD'S SQUAD ---
+[[squad_members]]
+id = "us_lt_morgan"
+name = "Lt. Morgan"
+protagonist = "jack_whitfield"
+nation = "USA"
+role = "Field Medical Platoon Officer"
+voice_profile = "Clear Boston baritone, calm under triage pressure"
+traits = ["decisive", "principled", "exhausted"]
+initial_trust = 65
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "us_sgt_hayes"
+name = "Sgt. Hayes"
+protagonist = "jack_whitfield"
+nation = "USA"
+role = "Stretcher-Bearer Sergeant"
+voice_profile = "Deep Southern American baritone, steady and protective"
+traits = ["brave", "protective", "grounded"]
+initial_trust = 75
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "us_pvt_kowalski"
+name = "Pvt. Kowalski"
+protagonist = "jack_whitfield"
+nation = "USA"
+role = "Rifle Escort / Driver"
+voice_profile = "Energetic Chicago tenor, dry humor"
+traits = ["resourceful", "loyal", "impatient"]
+initial_trust = 70
+injury_state = "healthy"
+replaceable = true
+
+[[squad_members]]
+id = "us_cpl_miller"
+name = "Cpl. Miller"
+protagonist = "jack_whitfield"
+nation = "USA"
+role = "Aid Station Orderly"
+voice_profile = "Gentle Midwest tenor, empathetic"
+traits = ["careful", "sensitive", "diligent"]
+initial_trust = 65
+injury_state = "healthy"
+replaceable = true
+
+# --- RUSSIA: SASHA VOLKOV'S SQUAD ---
+[[squad_members]]
+id = "ru_rotm_andreyev"
+name = "Rotmistr Andreyev"
+protagonist = "sasha_volkov"
+nation = "Russia"
+role = "Cavalry Squadron Captain"
+voice_profile = "Aristocratic St. Petersburg baritone, proud and fatalistic"
+traits = ["honorable", "traditional", "daring"]
+initial_trust = 55
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "ru_por_dmitri"
+name = "Poruchik Dmitri"
+protagonist = "sasha_volkov"
+nation = "Russia"
+role = "Junior Cavalry Officer"
+voice_profile = "Earnest Moscow tenor, torn by 1917 politics"
+traits = ["idealistic", "conflicted", "courageous"]
+initial_trust = 65
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "ru_ryad_ivan"
+name = "Ryadovoy Ivan"
+protagonist = "sasha_volkov"
+nation = "Russia"
+role = "Cavalry Trooper / Farrier"
+voice_profile = "Warm rural Belarusian bass-baritone, gentle with horses"
+traits = ["loyal", "practical", "calm"]
+initial_trust = 80
+injury_state = "healthy"
+replaceable = false
+
+[[squad_members]]
+id = "ru_star_pavel"
+name = "Starshina Pavel"
+protagonist = "sasha_volkov"
+nation = "Russia"
+role = "Squadron Senior NCO"
+voice_profile = "Hoarse Siberian bass, grim and unshakeable"
+traits = ["hardened", "cynical", "survivor"]
+initial_trust = 50
+injury_state = "healthy"
+replaceable = true

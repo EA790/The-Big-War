@@ -1,0 +1,13 @@
+id = "sasha_volkov"
+name = "Sasha Volkov"
+nation = "Russia"
+age_1914 = 24
+height_m = 1.86
+home = "Rural village near Minsk"
+role = "Imperial Cavalryman (S2: Tank Officer)"
+primary_weapon = "mosin_nagant_m91"
+arc = "Reckless/Loyal -> Cynical"
+asset_glb = ""
+portrait_ref = "res://docs/concept_art/characters/02_char_sasha_volkov.jpg"
+family = ["Wife Katerina"]
+keepsakes = ["Wedding ring on cord", "Small Orthodox cross"]

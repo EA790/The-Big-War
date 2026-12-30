@@ -1,0 +1,86 @@
+# THE BIG WAR — Fictionalized Historical Leader Archetypes
+# Strictly fictionalized archetypes (no real historical names).
+
+[[generals]]
+id = "GER-PAINTER"
+codename = "The Painter"
+nation = "Germany"
+role_s1 = "Ideological dispatch runner and former Bavarian artist"
+role_s2 = "The Reichskanzler"
+voice_profile = "Sharp southern German cadence, quiet bitterness in S1 hardening into clipped authoritarian cadence in S2"
+traits = ["ideological", "resentful", "obsessive", "opportunistic"]
+initial_trust = 20
+protagonist_link = "lukas_bauer"
+injury_state = "healthy"
+replaceable = false
+notes = "Crosses paths briefly with Lukas's Bavarian regiment in S1; becomes the political catalyst of S2."
+
+[[generals]]
+id = "UK-BULLDOG"
+codename = "The Bulldog"
+nation = "Britain"
+role_s1 = "First Sea Lord"
+role_s2 = "Prime Minister"
+voice_profile = "Deep gravelly British baritone, deliberate pauses, dry aristocratic wit"
+traits = ["stubborn", "strategic", "bold", "unyielding"]
+initial_trust = 55
+protagonist_link = "oliver_hargreaves"
+injury_state = "healthy"
+replaceable = false
+notes = "Architect of ambitious naval gambles in S1; rallies Britain in S2."
+
+[[generals]]
+id = "FR-TIGRE"
+codename = "Le Tigre"
+nation = "France"
+role_s1 = "Prime Minister"
+role_s2 = "Elder Statesman"
+voice_profile = "Raspy, fierce elderly Parisian French baritone, rapid incisive delivery"
+traits = ["vengeful", "relentless", "patriotic", "pragmatic"]
+initial_trust = 40
+protagonist_link = "emile_laurent"
+injury_state = "healthy"
+replaceable = false
+notes = "Demands total victory at Verdun and in the 1918 armistice; casts a long shadow over S2."
+
+[[generals]]
+id = "IT-SHADOW"
+codename = "Il Duce's Shadow"
+nation = "Italy"
+role_s1 = "Interventionist journalist and former socialist agitator"
+role_s2 = "Fascist Dictator"
+voice_profile = "Theatrical northern Italian tenor-baritone, booming cadence shifting from populist passion to bombast"
+traits = ["theatrical", "ambitious", "volatile", "nationalist"]
+initial_trust = 25
+protagonist_link = "marco_bellini"
+injury_state = "healthy"
+replaceable = false
+notes = "His newspaper editorials push Italy into the 1915 alpine war; rises to power before S2."
+
+[[generals]]
+id = "US-COLONEL"
+codename = "The Colonel"
+nation = "USA"
+role_s1 = "Colonel, American Expeditionary Forces"
+role_s2 = "Theater General"
+voice_profile = "Measured Midwestern American baritone, calm, dry, utilitarian"
+traits = ["pragmatic", "disciplined", "logistical", "protective"]
+initial_trust = 65
+protagonist_link = "jack_whitfield"
+injury_state = "healthy"
+replaceable = false
+notes = "Oversees field logistics and triage priorities in 1917 France; leads major allied operations in S2."
+
+[[generals]]
+id = "RU-IRONSON"
+codename = "The Iron Son"
+nation = "USSR"
+role_s1 = "Underground Revolutionary Organizer"
+role_s2 = "Supreme Commander"
+voice_profile = "Low, quiet Caucasian-accented Russian bass, cold and unhurried"
+traits = ["calculating", "paranoid", "ruthless", "patient"]
+initial_trust = 15
+protagonist_link = "sasha_volkov"
+injury_state = "healthy"
+replaceable = false
+notes = "Appears in 1917 revolutionary cells during Episode 8; commands the Red Army in S2."

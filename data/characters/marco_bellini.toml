@@ -1,0 +1,13 @@
+id = "marco_bellini"
+name = "Marco Bellini"
+nation = "Italy"
+age_1914 = 20
+height_m = 1.80
+home = "Italian Alps (Dolomites)"
+role = "Alpini Sniper"
+primary_weapon = "carcano_m91_scoped"
+arc = "Lonely Hunter -> Haunted Marksman"
+asset_glb = ""
+portrait_ref = "res://docs/concept_art/characters/02_char_marco_bellini.jpg"
+family = ["Sick wife Giulia", "Father (shepherd)"]
+keepsakes = ["Giulia's ribbon", "Family medallion"]

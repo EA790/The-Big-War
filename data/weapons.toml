@@ -1,0 +1,78 @@
+# THE BIG WAR — Season 1 Weapons Catalog
+
+[[weapons]]
+id = "gewehr_98"
+name = "Gewehr 98"
+nation = "Germany"
+category = "bolt_action_rifle"
+magazine_size = 5
+reload_sec = 2.8
+two_handed = true
+asset_glb = "res://assets/weapons/gewehr_98.glb"
+wear_states = ["clean", "worn", "muddy", "bloodied"]
+
+[[weapons]]
+id = "lee_enfield_smle"
+name = "Lee-Enfield SMLE"
+nation = "Britain"
+category = "bolt_action_rifle"
+magazine_size = 10
+reload_sec = 2.5
+two_handed = true
+asset_glb = "res://assets/weapons/lee_enfield.glb"
+wear_states = ["clean", "worn", "muddy", "bloodied"]
+
+[[weapons]]
+id = "webley_mk6"
+name = "Webley Mk VI"
+nation = "Britain"
+category = "revolver"
+magazine_size = 6
+reload_sec = 2.4
+two_handed = false
+asset_glb = ""
+wear_states = ["clean", "worn", "muddy"]
+
+[[weapons]]
+id = "berthier_m1907"
+name = "Berthier M1907/15"
+nation = "France"
+category = "bolt_action_rifle"
+magazine_size = 3
+reload_sec = 2.2
+two_handed = true
+asset_glb = ""
+wear_states = ["clean", "worn", "muddy", "bloodied"]
+
+[[weapons]]
+id = "carcano_m91_scoped"
+name = "Carcano M91 (Scoped)"
+nation = "Italy"
+category = "sniper_rifle"
+magazine_size = 6
+reload_sec = 3.1
+two_handed = true
+asset_glb = ""
+wear_states = ["clean", "worn", "snow_wrapped"]
+
+[[weapons]]
+id = "m1903_springfield"
+name = "M1903 Springfield"
+nation = "USA"
+category = "bolt_action_rifle"
+magazine_size = 5
+reload_sec = 2.6
+two_handed = true
+asset_glb = ""
+wear_states = ["clean", "worn", "muddy"]
+
+[[weapons]]
+id = "mosin_nagant_m91"
+name = "Mosin-Nagant M91"
+nation = "Russia"
+category = "bolt_action_rifle"
+magazine_size = 5
+reload_sec = 2.9
+two_handed = true
+asset_glb = ""
+wear_states = ["clean", "worn", "muddy", "bloodied"]

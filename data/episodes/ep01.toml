@@ -1,0 +1,147 @@
+# THE BIG WAR — Episode 1: "The Call" (1914)
+# Full Outline (Scenes A–H, 8 Critical Choices, 4 Episode Endings) + Vertical Slice Script
+
+[episode]
+id = "ep01_the_call"
+season = 1
+number = 1
+title = "The Call"
+year = 1914
+estimated_hours = 2.0
+is_final_episode = false
+narrator_intro = "1914. The world was smaller... Six nations. Six fronts. Six men. None of them asked for this. None of them knew who was right. None of them knew who was wrong... The Big War had begun."
+
+[[scenes]]
+id = "scene_a_narrator"
+chapter = "A"
+protagonist = "narrator"
+location = "Six-Front Montage"
+summary = "Black screen + 6 quick home/camp shots under gravelly narrator voiceover; ends on title card THE BIG WAR — 'It became bigger.'"
+
+[[scenes]]
+id = "scene_b_bavaria"
+chapter = "B"
+protagonist = "lukas_bauer"
+location = "Bavarian Village (near Munich)"
+summary = "Family dinner with 1870 veteran father, mother, and sister Anna. Call-up papers arrive. Choices 1 & 2."
+
+[[scenes]]
+id = "scene_c_yorkshire"
+chapter = "C"
+protagonist = "oliver_hargreaves"
+location = "Yorkshire Officers' Mess"
+summary = "Oliver's promotion ceremony; Victoria privately hints at news she hasn't told him yet. Choices 3 & 4."
+
+[[scenes]]
+id = "scene_d_montmartre"
+chapter = "D"
+protagonist = "emile_laurent"
+location = "Paris — Montmartre Café"
+summary = "Émile paints Lucienne as mobilization newspapers flood the boulevard. Choices 5 & 6."
+
+[[scenes]]
+id = "scene_e_alps_dispatch"
+chapter = "E"
+protagonist = "marco_bellini"
+location = "Italian Alps (Dolomites)"
+summary = "Brief atmosphere vignette: Marco hunts in early snow, tending sick wife Giulia as rumors of war reach the ridge."
+
+[[scenes]]
+id = "scene_f_ohio_breakfast"
+chapter = "F"
+protagonist = "jack_whitfield"
+location = "Small Town, Ohio"
+summary = "Brief atmosphere vignette: 17-year-old Jack reads 'WAR IN EUROPE' over breakfast with mother Eleanor."
+
+[[scenes]]
+id = "scene_g_minsk_wedding"
+chapter = "G"
+protagonist = "sasha_volkov"
+location = "Rural Village near Minsk"
+summary = "Sasha's wedding to Katerina is interrupted by the Tsar's mobilization riders. Choice 7."
+
+[[scenes]]
+id = "scene_h_first_trench"
+chapter = "H"
+protagonist = "lukas_bauer"
+location = "Western Front — Forward Trench (Vertical Slice)"
+summary = "Autumn rain in a muddy trench. Lukas and Hans hear incoming shells; shrapnel slices Lukas's left hand. Choice 8 + Bandage/WASTED sequence."
+
+# --- PLAYABLE VERTICAL SLICE DIALOGUE (SCENE H) ---
+[[dialogue_nodes]]
+id = "vs_01"
+speaker = "NARRATOR"
+text = "1914. The world was smaller... Six nations. Six fronts. Six men. None of them asked for this."
+next = "vs_02"
+
+[[dialogue_nodes]]
+id = "vs_02"
+speaker = "HANS WEBER"
+text = "Lukas! Keep your helmet down—that ranging shot landed fifty meters short of our wire!"
+next = "vs_03"
+
+[[dialogue_nodes]]
+id = "vs_03"
+speaker = "HANS WEBER"
+text = "Unteroffizier Bauer wants us on the fire-step, but my hands won't stop shaking. What do we do?"
+timer_sec = 14.0
+choice_1_text = "Stay with me, Hans—hold the sandbags and breathe."
+choice_1_next = "vs_04_steady"
+choice_1_flag = "lukas_helped_hans_first"
+choice_1_trust_target = "ger_hans_weber"
+choice_1_trust_delta = 20
+choice_2_text = "Get in the dugout now—forget the fire-step!"
+choice_2_next = "vs_04_cover"
+choice_2_flag = "lukas_self_preservation"
+choice_2_trust_target = "ger_hans_weber"
+choice_2_trust_delta = -10
+choice_3_text = "Check your rifle bolt. Orders are orders."
+choice_3_next = "vs_04_duty"
+choice_3_flag = "lukas_by_the_book"
+choice_3_trust_target = "ger_uoffz_bauer"
+choice_3_trust_delta = 10
+choice_4_text = "[Silence — watch the grey treeline]"
+choice_4_next = "vs_04_cover"
+choice_4_flag = "lukas_silent_watch"
+choice_4_trust_target = "ger_hans_weber"
+choice_4_trust_delta = 0
+
+[[dialogue_nodes]]
+id = "vs_04_steady"
+speaker = "LUKAS BAUER"
+text = "Eyes on me, Hans. Count to four between shells—don't look over the parapet yet."
+trigger_injury_zone = "hand_l"
+trigger_injury_state = "wounded"
+trigger_bleed_rate = 0.045
+next = "vs_05_wounded"
+
+[[dialogue_nodes]]
+id = "vs_04_cover"
+speaker = "LUKAS BAUER"
+text = "Down! Into the timber bay—now!"
+trigger_injury_zone = "hand_l"
+trigger_injury_state = "wounded"
+trigger_bleed_rate = 0.045
+next = "vs_05_wounded"
+
+[[dialogue_nodes]]
+id = "vs_04_duty"
+speaker = "LUKAS BAUER"
+text = "Keep the Gewehr 98 clear of mud. If they cross the wire, we hold."
+trigger_injury_zone = "hand_l"
+trigger_injury_state = "wounded"
+trigger_bleed_rate = 0.045
+next = "vs_05_wounded"
+
+[[dialogue_nodes]]
+id = "vs_05_wounded"
+speaker = "LUKAS BAUER"
+text = "Ah—! Shrapnel clipped my left hand... it's bleeding fast. I need to wrap a bandage before I pass out."
+requires_bandage = true
+next = "vs_06_bandaged"
+
+[[dialogue_nodes]]
+id = "vs_06_bandaged"
+speaker = "HANS WEBER"
+text = "Tighten the cloth, Lukas—good, the bleeding slowed. We're still alive. Come on, the whistle's coming..."
+next = "END_SLICE"
