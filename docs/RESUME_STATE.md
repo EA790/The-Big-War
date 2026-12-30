@@ -29,9 +29,9 @@
 
 | Asset | File(s) | Rig / Blendshapes | Tri Count |
 | :--- | :--- | :--- | :--- |
-| Lukas Bauer | `assets/characters/lukas_bauer_lod0.glb`, `_lod1.glb` | 24 bones, 6 blendshapes (`smile`, `angry`, `sad`, `shock`, `pain`, `tired`) | LOD0: 11,568 / LOD1: 5,784 |
-| Émile Laurent | `assets/characters/emile_laurent_lod0.glb`, `_lod1.glb` | 24 bones, 6 blendshapes | LOD0: 11,304 / LOD1: 5,652 |
-| Oliver Hargreaves | `assets/characters/oliver_hargreaves_lod0.glb`, `_lod1.glb` | 24 bones, 6 blendshapes | LOD0: 9,720 / LOD1: 4,860 |
+| Lukas Bauer | `assets/characters/lukas_bauer_lod0.glb`, `_lod1.glb` | 64 bones (spine, jaw/eyes, forearm twist, 5-finger hands, coat overlap, weapon sockets; 4-bone smooth skinning), 6 blendshapes | LOD0: 24,688 / LOD1: 10,200 |
+| Émile Laurent | `assets/characters/emile_laurent_lod0.glb`, `_lod1.glb` | 64 bones (4-bone smooth skinning), 6 blendshapes | LOD0: 24,376 / LOD1: 10,200 |
+| Oliver Hargreaves | `assets/characters/oliver_hargreaves_lod0.glb`, `_lod1.glb` | 64 bones (4-bone smooth skinning), 6 blendshapes | LOD0: 22,456 / LOD1: 10,200 |
 | French WW1 Trench | `assets/environments/french_trench_lod0.glb` | 245 modular objects (walls, duckboards, sandbags, wire, dead tree, mud) | LOD0: 39,056 |
 | Gewehr 98 | `assets/weapons/gewehr_98_lod0.glb` | Stylized bolt-action rifle + painterly wood/steel maps | LOD0: 1,488 |
 | Lee-Enfield SMLE | `assets/weapons/lee_enfield_lod0.glb` | Stylized SMLE + 10-round box mag + painterly maps | LOD0: 1,536 |

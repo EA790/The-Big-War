@@ -140,6 +140,9 @@ def count_tris(objs):
 
 
 def build_humanoid_rig(name, height_m):
+    """64-bone production humanoid rig:
+    7 core spine/head + 3 face (jaw, eyes) + 10 arms/twist + 30 fingers
+    + 8 legs/feet + 6 secondary overlap & weapon sockets = 64 bones."""
     s = height_m / 1.78
     arm_data = bpy.data.armatures.new(f"{name}_Rig")
     arm_obj = bpy.data.objects.new(f"{name}_Armature", arm_data)
@@ -156,25 +159,55 @@ def build_humanoid_rig(name, height_m):
             b.parent = eb[parent]
         return b
 
-    # 24-bone humanoid hierarchy
-    bone("Pelvis", (0, 0, 0.92), (0, 0, 1.05))
-    bone("Spine", (0, 0, 1.05), (0, 0, 1.24), "Pelvis")
-    bone("Spine1", (0, 0, 1.24), (0, 0, 1.40), "Spine")
-    bone("Chest", (0, 0, 1.40), (0, 0, 1.52), "Spine1")
+    # 1. Core Root & Spine Chain (7)
+    bone("Root", (0, 0, 0.0), (0, 0, 0.12))
+    bone("Pelvis", (0, 0, 0.92), (0, 0, 1.04), "Root")
+    bone("Spine", (0, 0, 1.04), (0, 0, 1.20), "Pelvis")
+    bone("Spine1", (0, 0, 1.20), (0, 0, 1.36), "Spine")
+    bone("Chest", (0, 0, 1.36), (0, 0, 1.52), "Spine1")
     bone("Neck", (0, 0, 1.52), (0, 0, 1.60), "Chest")
     bone("Head", (0, 0, 1.60), (0, 0, 1.78), "Neck")
 
+    # 2. Facial Articulation (3)
+    bone("Jaw", (0, -0.02, 1.63), (0, -0.09, 1.59), "Head")
+    bone("Eye_L", (-0.032, -0.075, 1.685), (-0.032, -0.105, 1.685), "Head")
+    bone("Eye_R", (0.032, -0.075, 1.685), (0.032, -0.105, 1.685), "Head")
+
+    # 3. Arms + Forearm Twist (10) & Full 5-Finger Articulated Hands (30)
+    finger_offsets = [
+        ("Thumb", -0.030, -0.022, 0.895, 0.022),
+        ("Index", -0.018, -0.010, 0.855, 0.025),
+        ("Middle", -0.004, -0.008, 0.850, 0.027),
+        ("Ring", 0.010, -0.006, 0.853, 0.025),
+        ("Pinky", 0.022, -0.004, 0.860, 0.020),
+    ]
     for side, sign in (("L", -1.0), ("R", 1.0)):
         bone(f"Clavicle_{side}", (0.04 * sign, 0, 1.46), (0.17 * sign, 0, 1.46), "Chest")
         bone(f"UpperArm_{side}", (0.17 * sign, 0, 1.46), (0.20 * sign, 0, 1.18), f"Clavicle_{side}")
-        bone(f"Forearm_{side}", (0.20 * sign, 0, 1.18), (0.22 * sign, 0, 0.93), f"UpperArm_{side}")
-        bone(f"Hand_{side}", (0.22 * sign, 0, 0.93), (0.23 * sign, 0, 0.82), f"Forearm_{side}")
+        bone(f"Forearm_{side}", (0.20 * sign, 0, 1.18), (0.215 * sign, 0, 1.04), f"UpperArm_{side}")
+        bone(f"ForearmTwist_{side}", (0.215 * sign, 0, 1.04), (0.225 * sign, 0, 0.92), f"Forearm_{side}")
+        bone(f"Hand_{side}", (0.225 * sign, 0, 0.92), (0.230 * sign, 0, 0.85), f"ForearmTwist_{side}")
 
-        bone(f"Hip_{side}", (0.09 * sign, 0, 0.92), (0.10 * sign, 0, 0.86), "Pelvis")
-        bone(f"Thigh_{side}", (0.10 * sign, 0, 0.86), (0.10 * sign, 0, 0.48), f"Hip_{side}")
+        for fname, fy, fx_off, fz, seg_len in finger_offsets:
+            bx = (0.228 + fx_off) * sign
+            bone(f"{fname}_01_{side}", (bx, fy, fz), (bx, fy, fz - seg_len), f"Hand_{side}")
+            bone(f"{fname}_02_{side}", (bx, fy, fz - seg_len), (bx, fy, fz - seg_len * 1.85), f"{fname}_01_{side}")
+            bone(f"{fname}_03_{side}", (bx, fy, fz - seg_len * 1.85), (bx, fy, fz - seg_len * 2.55), f"{fname}_02_{side}")
+
+    # 4. Legs & Feet (8)
+    for side, sign in (("L", -1.0), ("R", 1.0)):
+        bone(f"Thigh_{side}", (0.10 * sign, 0, 0.90), (0.10 * sign, 0, 0.48), "Pelvis")
         bone(f"Shin_{side}", (0.10 * sign, 0, 0.48), (0.10 * sign, 0, 0.10), f"Thigh_{side}")
         bone(f"Foot_{side}", (0.10 * sign, 0, 0.10), (0.10 * sign, -0.14, 0.03), f"Shin_{side}")
         bone(f"Toe_{side}", (0.10 * sign, -0.14, 0.03), (0.10 * sign, -0.22, 0.02), f"Foot_{side}")
+
+    # 5. Secondary Overlap (Coat Tails / Pack) & Weapon Sockets (6)
+    bone("CoatTail_L", (-0.14, 0.02, 0.94), (-0.16, 0.04, 0.68), "Pelvis")
+    bone("CoatTail_R", (0.14, 0.02, 0.94), (0.16, 0.04, 0.68), "Pelvis")
+    bone("CoatTail_B", (0.0, 0.12, 0.94), (0.0, 0.15, 0.64), "Pelvis")
+    bone("GearPack", (0.0, 0.13, 1.32), (0.0, 0.22, 1.24), "Chest")
+    bone("WeaponSocket_R", (0.23, -0.02, 0.88), (0.23, -0.12, 0.88), "Hand_R")
+    bone("WeaponSocket_L", (-0.23, -0.02, 0.88), (-0.23, -0.12, 0.88), "Hand_L")
 
     bpy.ops.object.mode_set(mode="OBJECT")
     return arm_obj
@@ -200,18 +233,38 @@ def add_facial_blendshapes(mesh_obj, head_z):
                 v.co.z += dz * w
 
 
-def assign_nearest_bone_weights(mesh_obj, arm_obj):
-    bones = [(b.name, (b.head_local + b.tail_local) * 0.5) for b in arm_obj.data.bones]
-    vgroups = {bname: mesh_obj.vertex_groups.new(name=bname) for bname, _ in bones}
+def assign_smooth_bone_weights(mesh_obj, arm_obj, max_influences=4):
+    """Smooth distance-blended multi-bone skinning (up to 4 bones per vertex)
+    against bone segments so elbows, knees, shoulders, and fingers deform organically."""
+    skip = {"Root", "WeaponSocket_R", "WeaponSocket_L"}
+    bone_segs = []
+    for b in arm_obj.data.bones:
+        if b.name in skip:
+            continue
+        bone_segs.append((b.name, b.head_local.copy(), b.tail_local.copy()))
+    vgroups = {b.name: mesh_obj.vertex_groups.new(name=b.name) for b in arm_obj.data.bones}
+
     for v in mesh_obj.data.vertices:
-        best_name = bones[0][0]
-        best_d = 1e9
-        for bname, center in bones:
-            d = (v.co - center).length_squared
-            if d < best_d:
-                best_d = d
-                best_name = bname
-        vgroups[best_name].add([v.index], 1.0, "REPLACE")
+        p = v.co
+        scored = []
+        for bname, h, t in bone_segs:
+            ab = t - h
+            ab_len2 = ab.length_squared
+            if ab_len2 < 1e-8:
+                d2 = (p - h).length_squared
+            else:
+                proj = max(0.0, min(1.0, (p - h).dot(ab) / ab_len2))
+                closest = h + ab * proj
+                d2 = (p - closest).length_squared
+            scored.append((d2, bname))
+        scored.sort(key=lambda item: item[0])
+        top = scored[:max_influences]
+        inv_w = [1.0 / (d2 + 0.0006) for d2, _ in top]
+        w_sum = sum(inv_w)
+        for (d2, bname), w in zip(top, inv_w):
+            nw = w / w_sum
+            if nw >= 0.02:
+                vgroups[bname].add([v.index], nw, "REPLACE")
 
 
 def generate_protagonist(char_id, height_m, uniform_rgb, trim_rgb, skin_rgb, headgear, seed):
@@ -223,42 +276,64 @@ def generate_protagonist(char_id, height_m, uniform_rgb, trim_rgb, skin_rgb, hea
     mat_metal = make_painterly_material(f"{char_id}_Metal", (0.30, 0.31, 0.28), (0.16, 0.17, 0.15), 0.42, 256, seed + 3)
 
     parts = []
-    # Torso, tunic skirt, collar, shoulders
-    parts.append(add_prim("cyl", "Torso", (0, 0, 1.24 * s), (0.34 * s, 0.22 * s, 0.48 * s), mat=mat_uni, segs=20))
-    parts.append(add_prim("cyl", "TunicSkirt", (0, 0, 0.90 * s), (0.36 * s, 0.24 * s, 0.28 * s), mat=mat_uni, segs=20))
-    parts.append(add_prim("cyl", "Neck", (0, 0, 1.54 * s), (0.11 * s, 0.11 * s, 0.12 * s), mat=mat_skin, segs=16))
-    parts.append(add_prim("uvsphere", "Head", (0, -0.01 * s, 1.67 * s), (0.18 * s, 0.21 * s, 0.23 * s), mat=mat_skin, segs=24))
-    parts.append(add_prim("uvsphere", "Nose", (0, -0.11 * s, 1.66 * s), (0.03 * s, 0.04 * s, 0.05 * s), mat=mat_skin, segs=12))
+    # Detailed Torso, chest, collar, tunic skirt, lapels
+    parts.append(add_prim("cyl", "Torso", (0, 0, 1.24 * s), (0.35 * s, 0.22 * s, 0.48 * s), mat=mat_uni, segs=24))
+    parts.append(add_prim("uvsphere", "ChestSculpt", (0, -0.02 * s, 1.36 * s), (0.37 * s, 0.24 * s, 0.24 * s), mat=mat_uni, segs=20))
+    parts.append(add_prim("cyl", "TunicSkirt", (0, 0, 0.89 * s), (0.37 * s, 0.25 * s, 0.30 * s), mat=mat_uni, segs=24))
+    parts.append(add_prim("cyl", "Collar", (0, 0, 1.50 * s), (0.16 * s, 0.16 * s, 0.065 * s), mat=mat_uni, segs=20))
+    parts.append(add_prim("cyl", "Neck", (0, 0, 1.55 * s), (0.11 * s, 0.11 * s, 0.12 * s), mat=mat_skin, segs=18))
 
-    # Belt + ammo pouches
-    parts.append(add_prim("cyl", "Belt", (0, 0, 1.02 * s), (0.36 * s, 0.24 * s, 0.06 * s), mat=mat_leather, segs=20))
+    # Sculpted Head: cranium, jaw, cheekbones, brow ridge, nose, ears
+    parts.append(add_prim("uvsphere", "Head", (0, -0.01 * s, 1.68 * s), (0.18 * s, 0.21 * s, 0.23 * s), mat=mat_skin, segs=28))
+    parts.append(add_prim("uvsphere", "Jaw", (0, -0.03 * s, 1.605 * s), (0.135 * s, 0.15 * s, 0.09 * s), mat=mat_skin, segs=20))
+    parts.append(add_prim("cube", "BrowRidge", (0, -0.095 * s, 1.705 * s), (0.115 * s, 0.035 * s, 0.024 * s), mat=mat_skin))
+    parts.append(add_prim("uvsphere", "Nose", (0, -0.112 * s, 1.665 * s), (0.030 * s, 0.042 * s, 0.052 * s), mat=mat_skin, segs=14))
+    for sign in (-1.0, 1.0):
+        parts.append(add_prim("uvsphere", f"Ear_{sign}", (0.092 * sign * s, 0.005 * s, 1.67 * s), (0.024 * s, 0.042 * s, 0.062 * s), mat=mat_skin, segs=12))
+        parts.append(add_prim("uvsphere", f"EyeBall_{sign}", (0.032 * sign * s, -0.092 * s, 1.685 * s), (0.024 * s, 0.022 * s, 0.022 * s), mat=mat_metal, segs=12))
+
+    # Belt, buckle, ammo pouches, canteen, bread bag
+    parts.append(add_prim("cyl", "Belt", (0, 0, 1.02 * s), (0.37 * s, 0.25 * s, 0.06 * s), mat=mat_leather, segs=24))
+    parts.append(add_prim("cube", "BeltBuckle", (0, -0.13 * s, 1.02 * s), (0.062 * s, 0.022 * s, 0.052 * s), mat=mat_metal))
     for px in (-0.11, -0.05, 0.05, 0.11):
-        parts.append(add_prim("cube", f"Pouch_{px}", (px * s, -0.13 * s, 1.01 * s), (0.048 * s, 0.04 * s, 0.075 * s), mat=mat_leather))
+        parts.append(add_prim("cube", f"Pouch_{px}", (px * s, -0.135 * s, 1.01 * s), (0.048 * s, 0.042 * s, 0.076 * s), mat=mat_leather))
+    parts.append(add_prim("uvsphere", "Canteen", (0.14 * s, 0.11 * s, 0.96 * s), (0.08 * s, 0.06 * s, 0.14 * s), mat=mat_metal, segs=14))
+    parts.append(add_prim("cube", "BreadBag", (-0.12 * s, 0.12 * s, 0.95 * s), (0.14 * s, 0.07 * s, 0.15 * s), mat=mat_uni))
 
-    # Arms & legs
+    # Arms, elbows, cuffs, hands + articulated 5-finger geometry, legs, knees, boots
     for side, sign in (("L", -1.0), ("R", 1.0)):
-        parts.append(add_prim("uvsphere", f"Shoulder_{side}", (0.19 * sign * s, 0, 1.44 * s), (0.13 * s, 0.13 * s, 0.13 * s), mat=mat_uni, segs=16))
-        parts.append(add_prim("cyl", f"UpperArm_{side}", (0.20 * sign * s, 0, 1.29 * s), (0.10 * s, 0.10 * s, 0.28 * s), mat=mat_uni, segs=16))
-        parts.append(add_prim("cyl", f"Forearm_{side}", (0.22 * sign * s, 0, 1.04 * s), (0.085 * s, 0.085 * s, 0.25 * s), mat=mat_uni, segs=16))
-        parts.append(add_prim("uvsphere", f"Hand_{side}", (0.23 * sign * s, 0, 0.87 * s), (0.075 * s, 0.05 * s, 0.10 * s), mat=mat_skin, segs=14))
+        parts.append(add_prim("uvsphere", f"Shoulder_{side}", (0.195 * sign * s, 0, 1.44 * s), (0.135 * s, 0.135 * s, 0.135 * s), mat=mat_uni, segs=18))
+        parts.append(add_prim("cyl", f"UpperArm_{side}", (0.205 * sign * s, 0, 1.29 * s), (0.105 * s, 0.105 * s, 0.28 * s), mat=mat_uni, segs=18))
+        parts.append(add_prim("uvsphere", f"Elbow_{side}", (0.212 * sign * s, 0, 1.16 * s), (0.095 * s, 0.095 * s, 0.095 * s), mat=mat_uni, segs=14))
+        parts.append(add_prim("cyl", f"Forearm_{side}", (0.220 * sign * s, 0, 1.04 * s), (0.088 * s, 0.088 * s, 0.24 * s), mat=mat_uni, segs=18))
+        parts.append(add_prim("cyl", f"Cuff_{side}", (0.224 * sign * s, 0, 0.93 * s), (0.096 * s, 0.096 * s, 0.045 * s), mat=mat_uni, segs=16))
+        parts.append(add_prim("cube", f"Palm_{side}", (0.228 * sign * s, -0.005 * s, 0.88 * s), (0.042 * s, 0.072 * s, 0.075 * s), mat=mat_skin))
+        for fi, fy in enumerate((-0.028, -0.016, -0.004, 0.008, 0.020)):
+            flen = 0.055 if fi != 0 else 0.042
+            parts.append(add_prim("cyl", f"Finger_{side}_{fi}", (0.230 * sign * s, fy * s, (0.835 if fi != 0 else 0.870) * s), (0.014 * s, 0.014 * s, flen * s), mat=mat_skin, segs=8))
 
-        parts.append(add_prim("cyl", f"Thigh_{side}", (0.10 * sign * s, 0, 0.67 * s), (0.145 * s, 0.145 * s, 0.38 * s), mat=mat_uni, segs=18))
-        parts.append(add_prim("cyl", f"Shin_{side}", (0.10 * sign * s, 0, 0.29 * s), (0.115 * s, 0.115 * s, 0.38 * s), mat=mat_leather, segs=18))
-        parts.append(add_prim("cube", f"Boot_{side}", (0.10 * sign * s, -0.05 * s, 0.055 * s), (0.105 * s, 0.24 * s, 0.10 * s), mat=mat_leather))
+        parts.append(add_prim("cyl", f"Thigh_{side}", (0.10 * sign * s, 0, 0.67 * s), (0.15 * s, 0.15 * s, 0.39 * s), mat=mat_uni, segs=20))
+        parts.append(add_prim("uvsphere", f"Knee_{side}", (0.10 * sign * s, -0.01 * s, 0.48 * s), (0.125 * s, 0.125 * s, 0.12 * s), mat=mat_uni, segs=16))
+        parts.append(add_prim("cyl", f"Shin_{side}", (0.10 * sign * s, 0, 0.29 * s), (0.12 * s, 0.12 * s, 0.38 * s), mat=mat_leather, segs=20))
+        parts.append(add_prim("cube", f"Boot_{side}", (0.10 * sign * s, -0.05 * s, 0.055 * s), (0.11 * s, 0.25 * s, 0.105 * s), mat=mat_leather))
+        parts.append(add_prim("cube", f"BootSole_{side}", (0.10 * sign * s, -0.05 * s, 0.012 * s), (0.118 * s, 0.26 * s, 0.024 * s), mat=mat_metal))
 
     # Nation-specific headgear & gear
     if headgear == "pickelhaube":
-        parts.append(add_prim("uvsphere", "HelmetDome", (0, -0.01 * s, 1.74 * s), (0.21 * s, 0.23 * s, 0.17 * s), mat=mat_metal, segs=22))
-        parts.append(add_prim("cone", "PickelSpike", (0, -0.01 * s, 1.87 * s), (0.045 * s, 0.045 * s, 0.11 * s), mat=mat_metal, segs=14))
-        parts.append(add_prim("cyl", "BlanketRoll", (0.0, 0.02 * s, 1.24 * s), (0.10 * s, 0.10 * s, 0.56 * s), rot=(0.0, 0.65, 0.0), mat=mat_leather, segs=16))
+        parts.append(add_prim("uvsphere", "HelmetDome", (0, -0.01 * s, 1.745 * s), (0.215 * s, 0.235 * s, 0.17 * s), mat=mat_metal, segs=24))
+        parts.append(add_prim("cyl", "HelmetRim", (0, -0.01 * s, 1.71 * s), (0.23 * s, 0.25 * s, 0.025 * s), mat=mat_metal, segs=24))
+        parts.append(add_prim("cone", "PickelSpike", (0, -0.01 * s, 1.875 * s), (0.048 * s, 0.048 * s, 0.115 * s), mat=mat_metal, segs=16))
+        parts.append(add_prim("cyl", "BlanketRoll", (0.0, 0.02 * s, 1.24 * s), (0.105 * s, 0.105 * s, 0.58 * s), rot=(0.0, 0.65, 0.0), mat=mat_leather, segs=18))
     elif headgear == "adrian":
-        parts.append(add_prim("uvsphere", "AdrianDome", (0, -0.01 * s, 1.74 * s), (0.22 * s, 0.25 * s, 0.15 * s), mat=mat_metal, segs=22))
-        parts.append(add_prim("cube", "AdrianComb", (0, -0.01 * s, 1.82 * s), (0.03 * s, 0.18 * s, 0.04 * s), mat=mat_metal))
-        parts.append(add_prim("cube", "SketchbookPack", (0, 0.15 * s, 1.26 * s), (0.24 * s, 0.10 * s, 0.28 * s), mat=mat_leather))
+        parts.append(add_prim("uvsphere", "AdrianDome", (0, -0.01 * s, 1.745 * s), (0.225 * s, 0.255 * s, 0.155 * s), mat=mat_metal, segs=24))
+        parts.append(add_prim("cyl", "AdrianBrim", (0, -0.01 * s, 1.715 * s), (0.255 * s, 0.285 * s, 0.018 * s), mat=mat_metal, segs=24))
+        parts.append(add_prim("cube", "AdrianComb", (0, -0.01 * s, 1.825 * s), (0.032 * s, 0.19 * s, 0.042 * s), mat=mat_metal))
+        parts.append(add_prim("cube", "SketchbookPack", (0, 0.155 * s, 1.26 * s), (0.25 * s, 0.11 * s, 0.29 * s), mat=mat_leather))
     elif headgear == "officer_cap":
-        parts.append(add_prim("cyl", "CapCrown", (0, -0.01 * s, 1.78 * s), (0.22 * s, 0.23 * s, 0.08 * s), mat=mat_uni, segs=22))
-        parts.append(add_prim("cube", "CapVisor", (0, -0.12 * s, 1.74 * s), (0.17 * s, 0.08 * s, 0.015 * s), rot=(0.2, 0.0, 0.0), mat=mat_leather))
-        parts.append(add_prim("cube", "SamBrowneStrap", (0, 0.0, 1.24 * s), (0.04 * s, 0.25 * s, 0.54 * s), rot=(0.0, -0.58, 0.0), mat=mat_leather))
+        parts.append(add_prim("cyl", "CapCrown", (0, -0.01 * s, 1.785 * s), (0.225 * s, 0.235 * s, 0.082 * s), mat=mat_uni, segs=24))
+        parts.append(add_prim("cyl", "CapBand", (0, -0.01 * s, 1.745 * s), (0.205 * s, 0.215 * s, 0.035 * s), mat=mat_leather, segs=24))
+        parts.append(add_prim("cube", "CapVisor", (0, -0.125 * s, 1.74 * s), (0.175 * s, 0.085 * s, 0.016 * s), rot=(0.2, 0.0, 0.0), mat=mat_leather))
+        parts.append(add_prim("cube", "SamBrowneStrap", (0, 0.0, 1.24 * s), (0.042 * s, 0.255 * s, 0.55 * s), rot=(0.0, -0.58, 0.0), mat=mat_leather))
 
     # Join into single skinned character mesh
     bpy.ops.object.select_all(action="DESELECT")
@@ -269,7 +344,7 @@ def generate_protagonist(char_id, height_m, uniform_rgb, trim_rgb, skin_rgb, hea
     body = bpy.context.active_object
     body.name = f"{char_id}_Mesh"
 
-    # Subsurf to hit ~14-16k tris LOD0
+    # Subsurf level 1 -> ~18k-21k tris LOD0
     sub = body.modifiers.new("Subsurf", "SUBSURF")
     sub.levels = 1
     sub.render_levels = 1
@@ -281,27 +356,28 @@ def generate_protagonist(char_id, height_m, uniform_rgb, trim_rgb, skin_rgb, hea
     bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=0.02)
     bpy.ops.object.mode_set(mode="OBJECT")
 
-    # Add 24-bone rig + weights + 6 facial blendshapes
+    # Add 64-bone rig + smooth 4-bone weights + 6 facial blendshapes
     arm_obj = build_humanoid_rig(char_id, height_m)
-    assign_nearest_bone_weights(body, arm_obj)
+    assign_smooth_bone_weights(body, arm_obj, max_influences=4)
     body.parent = arm_obj
     arm_mod = body.modifiers.new("Armature", "ARMATURE")
     arm_mod.object = arm_obj
-    add_facial_blendshapes(body, 1.67 * s)
+    add_facial_blendshapes(body, 1.68 * s)
 
     lod0_tris = count_tris([body])
     lod0_path = os.path.join(CHAR_DIR, f"{char_id}_lod0.glb")
     bpy.ops.export_scene.gltf(filepath=lod0_path, export_format="GLB", export_morph=True, export_skins=True)
 
-    # LOD1 (~50% decimated)
-    # Remove shape keys temporarily on LOD1 copy so Decimate can apply cleanly
+    # LOD1 (~10k tris target: decimate ratio scaled to hit ~10,000 tris)
     body_lod1 = body.copy()
     body_lod1.data = body.data.copy()
     bpy.context.collection.objects.link(body_lod1)
     if body_lod1.data.shape_keys:
         body_lod1.shape_key_clear()
+    target_lod1 = 10200.0
+    dec_ratio = max(0.35, min(0.85, target_lod1 / max(1.0, float(lod0_tris))))
     dec = body_lod1.modifiers.new("DecimateLOD1", "DECIMATE")
-    dec.ratio = 0.50
+    dec.ratio = dec_ratio
     bpy.context.view_layer.objects.active = body_lod1
     bpy.ops.object.modifier_apply(modifier=dec.name)
     bpy.data.objects.remove(body, do_unlink=True)

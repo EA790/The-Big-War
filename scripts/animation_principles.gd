@@ -57,13 +57,27 @@ func update_locomotion(delta: float, velocity: Vector3, angular_vel_y: float, gr
 
 
 func _apply_counter_rotation_and_lean(skel: Skeleton3D) -> void:
-	var spine_idx: int = skel.find_bone("Spine")
-	if spine_idx == -1:
-		return
 	var twist_y: float = sin(_phase) * clampf(current_speed * 0.06, 0.0, 0.18)
 	var lean_z: float = clampf(-turn_rate * 0.12, -0.22, 0.22)
-	var rot := Quaternion.from_euler(Vector3(0.0, twist_y, lean_z))
-	skel.set_bone_pose_rotation(spine_idx, rot)
+
+	# Kinetic chain & counter-rotation across multi-segment spine
+	for pair in [["Spine", 0.4], ["Spine1", 0.35], ["Chest", 0.25]]:
+		var idx: int = skel.find_bone(str(pair[0]))
+		if idx != -1:
+			var w: float = float(pair[1])
+			skel.set_bone_pose_rotation(idx, Quaternion.from_euler(Vector3(0.0, twist_y * w, lean_z * w)))
+
+	# Subtle head stabilization
+	var neck_idx: int = skel.find_bone("Neck")
+	if neck_idx != -1:
+		skel.set_bone_pose_rotation(neck_idx, Quaternion.from_euler(Vector3(0.0, -twist_y * 0.5, -lean_z * 0.35)))
+
+	# Principle 04: Overlapping action (coat tails lag behind gait phase)
+	var lag_x: float = sin(_phase - 0.65) * clampf(current_speed * 0.08, 0.0, 0.22)
+	for coat_bone in ["CoatTail_L", "CoatTail_R", "CoatTail_B"]:
+		var cidx: int = skel.find_bone(coat_bone)
+		if cidx != -1:
+			skel.set_bone_pose_rotation(cidx, Quaternion.from_euler(Vector3(lag_x, 0.0, lean_z * 0.4)))
 
 
 func trigger_active_ragdoll(impulse_strength: float = 1.0) -> void:
